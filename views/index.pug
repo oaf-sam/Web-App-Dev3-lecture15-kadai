@@ -1,0 +1,33 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title MinimalChat
+    style.
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; color: #333; }
+      .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+      h1 { text-align: center; color: #2c3e50; }
+      .message { border-bottom: 1px solid #e1e8ed; padding: 15px 0; }
+      .message:last-child { border-bottom: none; }
+      .name { font-weight: bold; color: #2980b9; }
+      .time { font-size: 0.8em; color: #95a5a6; margin-left: 10px; }
+      .content { margin-top: 5px; line-height: 1.5; }
+      form { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; background: #f9fbfc; padding: 20px; border-radius: 8px; }
+      input, textarea { padding: 12px; border: 1px solid #ccd1d9; border-radius: 4px; font-size: 16px; }
+      button { padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background-color 0.3s; }
+      button:hover { background-color: #2ecc71; }
+  body
+    div.container
+      h1 MinimalChat
+      div.messages
+        each msg in messages
+          div.message
+            span.name #{msg.name}
+            span.time #{msg.time}
+            div.content #{msg.content}
+      
+      form(action="/post", method="post")
+        input(type="text", name="name", placeholder="名前（省略可）")
+        textarea(name="content", placeholder="メッセージを入力してください", rows="3", required=true)
+        button(type="submit") 送信する
